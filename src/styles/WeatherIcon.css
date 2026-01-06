@@ -1,0 +1,105 @@
+.weather-icon {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  margin: 10px;
+}
+
+.weather-icon.sun {
+  background: radial-gradient(circle, #ffd700 30%, transparent 31%),
+              radial-gradient(circle, #ffa500 40%, transparent 41%);
+  box-shadow: 0 0 40px #ffa500;
+  animation: pulse 2s infinite;
+}
+
+.sun-rays {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 50%, #ffa500 51%);
+  animation: rotate 20s linear infinite;
+}
+
+.weather-icon.moon {
+  background: radial-gradient(circle at 30% 30%, #f0f0f0 20%, #d0d0d0 100%);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.weather-icon.clouds {
+  background: radial-gradient(ellipse at 30% 40%, #f8f8f8 20%, #e0e0e0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.weather-icon.clouds::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 60%;
+  height: 60%;
+  background: #f0f0f0;
+  border-radius: 50%;
+}
+
+.weather-icon.rain {
+  background: #b0c4de;
+  position: relative;
+  overflow: hidden;
+}
+
+.raindrops {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rain 1s infinite;
+}
+
+.raindrops::before {
+  content: '💧';
+  position: absolute;
+  font-size: 20px;
+  animation: fall 1s infinite;
+}
+
+.snowflakes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.snowflakes::before {
+  content: '❄';
+  position: absolute;
+  font-size: 16px;
+  animation: fall 2s infinite linear;
+}
+
+.lightning {
+  position: absolute;
+  width: 10px;
+  height: 30px;
+  background: #ffeb3b;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  animation: flash 0.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rain {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
